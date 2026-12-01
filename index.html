@@ -208,6 +208,17 @@
     100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
   }
 
+  /* Les deux drapeaux, en haut à droite */
+  .langues { position: fixed; top: clamp(12px, 2.5vw, 24px); right: clamp(12px, 2.5vw, 24px); z-index: 10; display: flex; gap: 10px; }
+  .langues button {
+    width: 42px; height: 28px; padding: 0; border: 3px solid var(--creme); cursor: pointer;
+    background: none; box-shadow: 3px 3px 0 rgba(24,24,28,.35); opacity: .55;
+    transition: opacity .15s ease, transform .15s ease;
+  }
+  .langues button svg { display: block; width: 100%; height: 100%; }
+  .langues button:hover, .langues button:focus-visible { opacity: .9; transform: translateY(-2px); outline: none; }
+  .langues button[aria-pressed="true"] { opacity: 1; border-color: var(--rouge); }
+
   footer {
     padding: 0 clamp(16px, 6vw, 72px) 32px;
     color: var(--texte); font-size: 10px; line-height: 1.8;
@@ -230,6 +241,11 @@
 <div class="fond" aria-hidden="true">
   <img id="fond-image" src="media/fond_vitre.png" alt="">
   <video id="fond-film" autoplay muted loop playsinline preload="auto" poster="media/fond_vitre.png"></video>
+</div>
+
+<div class="langues">
+  <button type="button" data-langue="fr" aria-label="Français" title="Français"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#002654"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce1126"/></svg></button>
+  <button type="button" data-langue="tr" aria-label="Türkçe" title="Türkçe"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="10" cy="10" r="5" fill="#fff"/><circle cx="11.25" cy="10" r="4" fill="#e30a17"/><polygon fill="#fff" points="12.08,10.00 13.81,9.44 13.81,7.62 14.88,9.09 16.61,8.53 15.54,10.00 16.61,11.47 14.88,10.91 13.81,12.38 13.81,10.56"/></svg></button>
 </div>
 
 <main>
@@ -426,9 +442,101 @@
     console_.querySelector(".cadre").appendChild(ecran);
   });
   // L'adresse montrée dans le tuto est celle où la page est ouverte.
-  if (location.hostname && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-    document.querySelectorAll(".adresse").forEach((el) => { el.textContent = location.host; });
+  function poserAdresse() {
+    if (location.hostname && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+      document.querySelectorAll(".adresse").forEach((el) => { el.textContent = location.host; });
+    }
   }
+
+  // Turc : les textes simples par correspondance, les phrases avec du gras par bloc entier.
+  const TR_TEXTE = {
+    "Le Voyage d'Ebrar": "Ebrar'ın Yolculuğu",
+    "Télécharger": "İndir",
+    "Bêta du 1er décembre 2026": "1 Aralık 2026 betası",
+    "Le lien arrive bientôt.": "Link çok yakında burada.",
+    "Fichier APK, un peu moins de 500 Mo.": "APK dosyası, 500 MB'tan biraz az.",
+    "Comment l'installer": "Nasıl kurulur",
+    "Installer le jeu sur la Retroid Pocket 5": "Oyunu Retroid Pocket 5'e kur",
+    "Applis": "Uygulamalar",
+    "14:32 | 80 %": "14:32 | %80",
+    "Fichiers": "Dosyalar",
+    "Paramètres": "Ayarlar",
+    "Retour": "Geri",
+    "Ouvrir": "Aç",
+    "Wi-Fi · 80 %": "Wi-Fi · %80",
+    "Wi-Fi · 78 %": "Wi-Fi · %78",
+    "cette page": "bu sayfa",
+    "Télécharger le fichier ?": "Dosya indirilsin mi?",
+    "Ce type de fichier peut endommager votre appareil. Voulez-vous quand même télécharger Le_Voyage_d_Ebrar.apk ?": "Bu dosya türü cihazınıza zarar verebilir. Le_Voyage_d_Ebrar.apk dosyasını yine de indirmek istiyor musunuz?",
+    "Annuler": "İptal",
+    "Le_Voyage_d_Ebrar.apk téléchargé": "Le_Voyage_d_Ebrar.apk indirildi",
+    "Pour votre sécurité, votre appareil n'est pas autorisé à installer des applis inconnues provenant de cette source.": "Güvenliğiniz için cihazınızın bu kaynaktan bilinmeyen uygulamaları yüklemesine izin verilmiyor.",
+    "Installer des applis inconnues": "Bilinmeyen uygulamaları yükle",
+    "Autoriser cette source": "Bu kaynaktan izin ver",
+    "Voulez-vous installer cette application ?": "Bu uygulamayı yüklemek istiyor musunuz?",
+    "Installer": "Yükle",
+    "Cette appli n'est pas connue de Google. Plus d'infos : l'installer quand même ?": "Bu uygulama Google tarafından tanınmıyor. Diğer ayrıntılar: yine de yüklensin mi?",
+    "OK": "Tamam",
+    "Installer quand même": "Yine de yükle",
+    "Pour une nouvelle version": "Yeni bir sürüm için",
+    "Si ça bloque": "Takılırsa",
+    "Le Voyage d'Ebrar · bêta · 2026": "Ebrar'ın Yolculuğu · beta · 2026",
+  };
+  const TR_BLOCS = {
+    ".tuto .chapeau": [
+      "Her şey konsolda, Wi-Fi'ye bağlıyken yapılıyor, bilgisayara gerek yok. Kırmızı yuvarlak nerede yanıp sönüyorsa ekranın orasına dokun.",
+    ],
+    ".legende > span:last-child": [
+      "iiSU'da <span class=\"bouton\">B</span>'ye bas: uygulama listesi açılır. Yön tuşlarıyla <b>Chrome</b>'u seç, <span class=\"bouton\">A</span>'ya bas, sonra adres çubuğuna <b class=\"adresse\">bu sayfanın adresini</b> yaz.",
+      "<span class=\"bouton\">İndir</span>'e bas.",
+      "Oyun Play Store'dan gelmediği için Chrome şüpheleniyor, bu normal: <span class=\"bouton\">İndir</span>'e bas ve bitmesini bekle, dosya 500 MB'tan biraz az.",
+      "İndirme bitince <span class=\"bouton\">Aç</span>'a bas. Bildirim kaybolduysa dosya <b>Dosyalar</b> uygulamasında, <b>İndirilenler</b> klasöründe.",
+      "Android izin istiyor: <span class=\"bouton\">Ayarlar</span>'a bas.",
+      "<span class=\"bouton\">Bu kaynaktan izin ver</span> seçeneğini aç, sonra geri tuşuyla geri dön.",
+      "<span class=\"bouton\">Yükle</span>'ye bas.",
+      "Play Protect bir uyarı gösterirse, yine oyun Play Store'dan gelmediği içindir: <span class=\"bouton\">Diğer ayrıntılar</span>'a dokun, sonra <span class=\"bouton\">Yine de yükle</span>'ye bas.",
+      "iiSU'ya dönmek için Home tuşuna bas, sonra <span class=\"bouton\">B</span>'ye: <b>Le Voyage</b> uygulama listesinde. Onu seç ve <span class=\"bouton\">A</span>'ya bas, oyun kolu doğrudan çalışır.",
+    ],
+    ".tuto p.note": [
+      "Aynı adımları tekrar yap ve eskisini silmeden üstüne kur: kayıtların silinmez.",
+      "<b>Yükle</b> tuşu gri kalıyorsa indirme bitmemiştir, birkaç saniye bekle ve dosyayı yeniden aç.",
+      "\"Uygulama yüklenmedi\" diyorsa yer yetmiyor. Depolama ayarlarından en az 1 GB boşalt ve baştan dene.",
+    ],
+  };
+  const TITRES = {
+    fr: ["Le Voyage d'Ebrar", "fr"],
+    tr: ["Ebrar'ın Yolculuğu", "tr"],
+  };
+
+  // Les blocs gardent leur français, les textes simples aussi, pour revenir en arrière.
+  const blocs = [];
+  for (const [sel, liste] of Object.entries(TR_BLOCS)) {
+    document.querySelectorAll(sel).forEach((el, i) => { if (liste[i]) blocs.push({ el, fr: el.innerHTML, tr: liste[i] }); });
+  }
+  const textes = [];
+  const marche = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let noeud = marche.nextNode(); noeud; noeud = marche.nextNode()) {
+    const parent = noeud.parentElement;
+    if (!parent || parent.closest("script, style, .ligne-appli, .chapeau, .legende, .note")) continue;
+    const fr = noeud.nodeValue.trim();
+    if (TR_TEXTE[fr]) textes.push({ noeud, fr: noeud.nodeValue, tr: noeud.nodeValue.replace(fr, TR_TEXTE[fr]) });
+  }
+
+  function choisirLangue(langue) {
+    const tr = langue === "tr";
+    blocs.forEach((b) => { b.el.innerHTML = tr ? b.tr : b.fr; });
+    textes.forEach((t) => { t.noeud.nodeValue = tr ? t.tr : t.fr; });
+    document.documentElement.lang = TITRES[langue][1];
+    document.title = TITRES[langue][0];
+    document.querySelectorAll(".langues button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.langue === langue)));
+    poserAdresse();
+    try { localStorage.setItem("langue", langue); } catch (e) {}
+  }
+  let langue = null;
+  try { langue = localStorage.getItem("langue"); } catch (e) {}
+  if (langue !== "fr" && langue !== "tr") langue = (navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "fr";
+  document.querySelectorAll(".langues button").forEach((b) => b.addEventListener("click", () => choisirLangue(b.dataset.langue)));
+  choisirLangue(langue);
 </script>
 </body>
 </html>
