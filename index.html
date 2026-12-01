@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Voyage d'Ebrar</title>
+<meta name="description" content="Le Voyage d'Ebrar, jeu narratif de Denizli à Istanbul. Bêta du 1er décembre 2026 pour Retroid Pocket 5.">
+<meta property="og:title" content="Le Voyage d'Ebrar">
+<meta property="og:description" content="Bêta du 1er décembre 2026, pour Retroid Pocket 5.">
+<meta property="og:image" content="media/fond_vitre.png">
+<link rel="icon" href="media/ebrar.png">
+<style>
+  @font-face { font-family: "Pixel"; src: url("media/PressStart2P.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Nunito"; src: url("media/Nunito.ttf") format("truetype"); font-weight: 200 1000; font-display: swap; }
+
+  :root {
+    --creme: #f6f1e2;
+    --rouge: #c8302e;
+    --noir: #18181c;
+    --brun: #8a5a2b;
+    --texte: #faf6f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100vh;
+    background: #2a1f2e;
+    color: var(--noir);
+    font-family: "Nunito", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Fond animé du menu titre, fixé derrière toute la page */
+  .fond { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
+  .fond video, .fond img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fond::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(24,20,30,.45) 0%, rgba(24,20,30,.15) 55%, rgba(24,20,30,0) 100%);
+  }
+
+  .pixel { font-family: "Pixel", monospace; }
+
+  .accueil {
+    min-height: 100vh;
+    padding: clamp(24px, 6vw, 72px);
+    display: flex; flex-direction: column; justify-content: center; gap: 28px;
+    max-width: 760px;
+  }
+
+  .titre {
+    align-self: flex-start;
+    background: var(--creme);
+    color: var(--rouge);
+    padding: 18px 26px;
+    transform: rotate(-2deg);
+    box-shadow: 4px 4px 0 rgba(24,24,28,.35);
+    clip-path: polygon(0 4%, 100% 0, 99% 100%, 1% 96%);
+  }
+  .titre h1 { font-size: clamp(18px, 3.6vw, 34px); line-height: 1.3; font-weight: normal; }
+
+  .fiche {
+    background: var(--creme);
+    border: 3px solid var(--rouge);
+    padding: 22px 24px 22px 20px;
+    display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: center;
+    box-shadow: 4px 4px 0 rgba(24,24,28,.3);
+    max-width: 620px;
+  }
+  .fiche img.ebrar { width: 64px; height: 128px; image-rendering: pixelated; }
+  .pilule {
+    display: inline-block;
+    background: var(--rouge); color: #fff;
+    border-radius: 999px;
+    padding: 12px 20px 10px;
+    font-size: 13px; text-decoration: none;
+    border: none; cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+  }
+  a.pilule:hover, a.pilule:focus-visible { transform: translateY(-2px); background: #a92624; outline: none; }
+  .pilule[aria-disabled="true"] { background: #b9a9a0; cursor: default; }
+  .fiche .chapitre { color: var(--brun); font-size: 12px; margin-top: 16px; line-height: 1.6; }
+  .fiche .plateforme { font-size: 11px; margin-top: 8px; line-height: 1.6; }
+  .fiche .detail { font-size: 15px; margin-top: 10px; color: #4a4048; }
+
+  .liens { display: flex; flex-direction: column; gap: 12px; }
+  .liens a {
+    color: var(--texte); text-decoration: none; font-size: 12px;
+    text-shadow: 1px 1px 0 rgba(60,40,30,.9);
+  }
+  .liens a::before { content: "> "; opacity: 0; transition: opacity .15s; }
+  .liens a:hover::before, .liens a:focus-visible::before { opacity: 1; }
+
+  .tuto {
+    margin: 0 clamp(16px, 6vw, 72px) clamp(40px, 8vw, 96px);
+    max-width: 760px;
+    background: var(--creme);
+    border: 3px solid var(--rouge);
+    box-shadow: 4px 4px 0 rgba(24,24,28,.3);
+    padding: clamp(22px, 4vw, 40px);
+  }
+  .tuto h2 { color: var(--rouge); font-size: clamp(13px, 2vw, 17px); line-height: 1.5; font-weight: normal; margin-bottom: 10px; }
+  .tuto .chapeau { font-size: 17px; line-height: 1.55; color: #4a4048; margin-bottom: 26px; }
+  .tuto ol { list-style: none; counter-reset: etape; display: flex; flex-direction: column; gap: 18px; }
+  .tuto li {
+    counter-increment: etape;
+    display: grid; grid-template-columns: 40px 1fr; gap: 14px;
+    font-size: 17px; line-height: 1.55;
+  }
+  .tuto li::before {
+    content: counter(etape);
+    font-family: "Pixel", monospace; font-size: 12px; color: #fff;
+    background: var(--rouge); border-radius: 999px;
+    width: 36px; height: 36px; display: grid; place-items: center; padding-top: 2px;
+  }
+  .tuto b { font-weight: 800; }
+  .tuto .bouton { font-weight: 800; color: var(--rouge); }
+  .tuto h3 { font-size: 11px; color: var(--brun); font-weight: normal; margin: 34px 0 12px; line-height: 1.6; }
+  .tuto p.note { font-size: 16px; line-height: 1.55; color: #4a4048; }
+  .tuto p.note + p.note { margin-top: 10px; }
+
+  footer {
+    padding: 0 clamp(16px, 6vw, 72px) 32px;
+    color: var(--texte); font-size: 10px; line-height: 1.8;
+    text-shadow: 1px 1px 0 rgba(60,40,30,.9);
+  }
+
+
+  @media (max-width: 560px) {
+    .fiche { grid-template-columns: 1fr; text-align: left; }
+    .fiche img.ebrar { width: 48px; height: 96px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fond video { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="fond" aria-hidden="true">
+  <img id="fond-image" src="media/fond_vitre.png" alt="">
+  <video id="fond-film" autoplay muted loop playsinline preload="auto" poster="media/fond_vitre.png"></video>
+</div>
+
+<main>
+  <section class="accueil">
+    <div class="titre pixel"><h1>Le Voyage d'Ebrar</h1></div>
+
+    <div class="fiche">
+      <img class="ebrar" src="media/ebrar.png" alt="Ebrar">
+      <div>
+        <a id="telecharger" class="pilule pixel" href="#" aria-disabled="true">Télécharger</a>
+        <p class="chapitre pixel">Bêta du 1er décembre 2026</p>
+        <p class="plateforme pixel">Retroid Pocket 5</p>
+        <p id="etat-lien" class="detail">Le lien arrive bientôt.</p>
+      </div>
+    </div>
+
+    <nav class="liens pixel">
+      <a href="#installer">Comment l'installer</a>
+    </nav>
+  </section>
+
+  <section class="tuto" id="installer">
+    <h2 class="pixel">Installer le jeu sur la Retroid Pocket 5</h2>
+    <p class="chapeau">Tout se fait depuis la console, sans ordinateur. Compte dix minutes, la plupart à attendre que le téléchargement finisse.</p>
+
+    <ol>
+      <li><span>Branche la Retroid sur son chargeur et connecte-la au <b>Wi-Fi</b>. Le jeu pèse un peu moins de 500 Mo.</span></li>
+      <li><span>Ouvre <b>Chrome</b> sur la Retroid et va sur cette page.</span></li>
+      <li><span>Appuie sur <span class="bouton">Télécharger</span>. Si Chrome demande s'il faut garder le fichier, réponds <span class="bouton">Télécharger quand même</span>, puis attends la fin.</span></li>
+      <li><span>Ouvre le fichier téléchargé : touche la notification en haut de l'écran, ou va dans l'appli <b>Fichiers</b>, dossier <b>Téléchargements</b>.</span></li>
+      <li><span>Android dit que Chrome n'a pas le droit d'installer d'applis. Appuie sur <span class="bouton">Paramètres</span>, active <span class="bouton">Autoriser cette source</span>, puis reviens en arrière.</span></li>
+      <li><span>Appuie sur <span class="bouton">Installer</span>. Si Play Protect affiche un avertissement, c'est seulement parce que le jeu ne vient pas du Play Store : choisis <span class="bouton">Plus d'infos</span> puis <span class="bouton">Installer quand même</span>.</span></li>
+      <li><span>Le Voyage d'Ebrar apparaît dans la liste des applis. Lance-le, la manette de la Retroid marche directement.</span></li>
+    </ol>
+
+    <h3 class="pixel">Pour une nouvelle version</h3>
+    <p class="note">Refais la même chose et installe par-dessus, sans désinstaller l'ancienne : tes sauvegardes restent.</p>
+
+    <h3 class="pixel">Si ça bloque</h3>
+    <p class="note">Le bouton <b>Installer</b> reste gris : le téléchargement n'est pas fini, attends quelques secondes et rouvre le fichier.</p>
+    <p class="note">« Appli non installée » : il manque de la place. Libère au moins 1 Go dans les paramètres de stockage et recommence.</p>
+  </section>
+</main>
+
+<footer class="pixel">Le Voyage d'Ebrar · bêta · 2026</footer>
+
+<script>
+  // Lien de l'APK : à remplir le jour où le fichier est en ligne.
+  const LIEN_APK = "";
+
+  const bouton = document.getElementById("telecharger");
+  const etat = document.getElementById("etat-lien");
+  if (LIEN_APK) {
+    bouton.href = LIEN_APK;
+    bouton.removeAttribute("aria-disabled");
+    bouton.setAttribute("download", "");
+    etat.textContent = "Fichier APK, un peu moins de 500 Mo.";
+  } else {
+    bouton.addEventListener("click", (e) => e.preventDefault());
+  }
+
+  // Comme le menu du jeu : la vitre à une visite, les nuages à la suivante.
+  const fonds = ["vitre", "nuages"];
+  let n = 0;
+  try { n = Number(localStorage.getItem("fond_titre") || 0); localStorage.setItem("fond_titre", String(n + 1)); } catch (e) {}
+  const fond = fonds[n % 2];
+  const image = document.getElementById("fond-image");
+  const film = document.getElementById("fond-film");
+  image.src = "media/fond_" + fond + ".png";
+  film.poster = "media/fond_" + fond + ".png";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    film.src = "media/fond_" + fond + ".mp4";
+    film.addEventListener("playing", () => { image.style.display = "none"; }, { once: true });
+  }
+</script>
+</body>
+</html>
