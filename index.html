@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le Voyage d'Ebrar</title>
-<meta name="description" content="Le Voyage d'Ebrar, jeu narratif de Denizli à Istanbul. Bêta du 1er décembre 2026 pour Retroid Pocket 5.">
+<meta name="description" content="Le Voyage d'Ebrar, jeu narratif de Denizli à Istanbul. Bêta du 2 décembre 2026 pour Retroid Pocket 5.">
 <meta property="og:title" content="Le Voyage d'Ebrar">
-<meta property="og:description" content="Bêta du 1er décembre 2026, pour Retroid Pocket 5.">
+<meta property="og:description" content="Bêta du 2 décembre 2026, pour Retroid Pocket 5.">
 <meta property="og:image" content="media/fond_vitre.png">
 <link rel="icon" href="media/ebrar.png">
 <style>
@@ -256,7 +256,7 @@
       <img class="ebrar" src="media/ebrar.png" alt="Ebrar">
       <div>
         <a id="telecharger" class="pilule pixel" href="#" aria-disabled="true">Télécharger</a>
-        <p class="chapitre pixel">Bêta du 1er décembre 2026</p>
+        <p class="chapitre pixel">Bêta du 2 décembre 2026</p>
         <p class="plateforme pixel">Retroid Pocket 5</p>
         <p id="etat-lien" class="detail">Le lien arrive bientôt.</p>
       </div>
@@ -312,7 +312,7 @@
             <div class="boutons"><span>Annuler</span><span class="appui">Télécharger</span></div>
           </div>
         </div>
-        <p class="legende"><span class="num">3</span><span>Chrome se méfie parce que le jeu ne vient pas du Play Store, c'est normal : appuie sur <span class="bouton">Télécharger</span> et attends la fin, le fichier pèse un peu moins de 500 Mo.</span></p>
+        <p class="legende"><span class="num">3</span><span>Chrome se méfie parce que le jeu ne vient pas du Play Store, c'est normal : appuie sur <span class="bouton">Télécharger</span> et attends la fin, le fichier pèse environ 1,7 Go.</span></p>
       </li>
 
       <li class="etape">
@@ -398,15 +398,15 @@
 
     <h3 class="pixel">Si ça bloque</h3>
     <p class="note">Le bouton <b>Installer</b> reste gris : le téléchargement n'est pas fini, attends quelques secondes et rouvre le fichier.</p>
-    <p class="note">« Appli non installée » : il manque de la place. Libère au moins 1 Go dans les paramètres de stockage et recommence.</p>
+    <p class="note">« Appli non installée » : il manque de la place. Libère au moins 4 Go dans les paramètres de stockage et recommence.</p>
   </section>
 </main>
 
 <footer class="pixel">Le Voyage d'Ebrar · bêta · 2026</footer>
 
 <script>
-  // Lien de l'APK : à remplir le jour où le fichier est en ligne.
-  const LIEN_APK = "";
+  // Lien de l'APK, déposé dans le volume Coolify servi par nginx.
+  const LIEN_APK = "/telecharger/Le_Voyage_d_Ebrar.apk";
 
   const bouton = document.getElementById("telecharger");
   const etat = document.getElementById("etat-lien");
@@ -414,7 +414,7 @@
     bouton.href = LIEN_APK;
     bouton.removeAttribute("aria-disabled");
     bouton.setAttribute("download", "");
-    etat.textContent = "Fichier APK, un peu moins de 500 Mo.";
+    etat.textContent = "Fichier APK, environ 1,7 Go.";
   } else {
     bouton.addEventListener("click", (e) => e.preventDefault());
   }
@@ -452,9 +452,9 @@
   const TR_TEXTE = {
     "Le Voyage d'Ebrar": "Ebrar'ın Yolculuğu",
     "Télécharger": "İndir",
-    "Bêta du 1er décembre 2026": "1 Aralık 2026 betası",
+    "Bêta du 2 décembre 2026": "2 Aralık 2026 betası",
     "Le lien arrive bientôt.": "Link çok yakında burada.",
-    "Fichier APK, un peu moins de 500 Mo.": "APK dosyası, 500 MB'tan biraz az.",
+    "Fichier APK, environ 1,7 Go.": "APK dosyası, yaklaşık 1,7 GB.",
     "Comment l'installer": "Nasıl kurulur",
     "Installer le jeu sur la Retroid Pocket 5": "Oyunu Retroid Pocket 5'e kur",
     "Applis": "Uygulamalar",
@@ -489,7 +489,7 @@
     ".legende > span:last-child": [
       "iiSU'da <span class=\"bouton\">B</span>'ye bas: uygulama listesi açılır. Yön tuşlarıyla <b>Chrome</b>'u seç, <span class=\"bouton\">A</span>'ya bas, sonra adres çubuğuna <b class=\"adresse\">bu sayfanın adresini</b> yaz.",
       "<span class=\"bouton\">İndir</span>'e bas.",
-      "Oyun Play Store'dan gelmediği için Chrome şüpheleniyor, bu normal: <span class=\"bouton\">İndir</span>'e bas ve bitmesini bekle, dosya 500 MB'tan biraz az.",
+      "Oyun Play Store'dan gelmediği için Chrome şüpheleniyor, bu normal: <span class=\"bouton\">İndir</span>'e bas ve bitmesini bekle, dosya yaklaşık 1,7 GB.",
       "İndirme bitince <span class=\"bouton\">Aç</span>'a bas. Bildirim kaybolduysa dosya <b>Dosyalar</b> uygulamasında, <b>İndirilenler</b> klasöründe.",
       "Android izin istiyor: <span class=\"bouton\">Ayarlar</span>'a bas.",
       "<span class=\"bouton\">Bu kaynaktan izin ver</span> seçeneğini aç, sonra geri tuşuyla geri dön.",
@@ -500,7 +500,7 @@
     ".tuto p.note": [
       "Aynı adımları tekrar yap ve eskisini silmeden üstüne kur: kayıtların silinmez.",
       "<b>Yükle</b> tuşu gri kalıyorsa indirme bitmemiştir, birkaç saniye bekle ve dosyayı yeniden aç.",
-      "\"Uygulama yüklenmedi\" diyorsa yer yetmiyor. Depolama ayarlarından en az 1 GB boşalt ve baştan dene.",
+      "\"Uygulama yüklenmedi\" diyorsa yer yetmiyor. Depolama ayarlarından en az 4 GB boşalt ve baştan dene.",
     ],
   };
   const TITRES = {
