@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le Voyage d'Ebrar</title>
-<meta name="description" content="Le Voyage d'Ebrar, jeu narratif de Denizli à Istanbul. Bêta du 2 décembre 2026 pour Retroid Pocket 5.">
+<meta name="description" content="Le Voyage d'Ebrar, jeu narratif de Denizli à Istanbul. Bêta du 22 décembre 2026 pour Windows et Mac.">
 <meta property="og:title" content="Le Voyage d'Ebrar">
-<meta property="og:description" content="Bêta du 2 décembre 2026, pour Retroid Pocket 5.">
+<meta property="og:description" content="Bêta du 22 décembre 2026, pour Windows et Mac.">
 <meta property="og:image" content="media/fond_vitre.png">
 <link rel="icon" href="media/ebrar.png">
 <style>
@@ -77,136 +77,10 @@
     transition: transform .15s ease, background .15s ease;
   }
   a.pilule:hover, a.pilule:focus-visible { transform: translateY(-2px); background: #a92624; outline: none; }
-  .pilule[aria-disabled="true"] { background: #b9a9a0; cursor: default; }
   .fiche .chapitre { color: var(--brun); font-size: 12px; margin-top: 16px; line-height: 1.6; }
   .fiche .plateforme { font-size: 11px; margin-top: 8px; line-height: 1.6; }
+  .choix { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   .fiche .detail { font-size: 15px; margin-top: 10px; color: #4a4048; }
-
-  .liens { display: flex; flex-direction: column; gap: 12px; }
-  .liens a {
-    color: var(--texte); text-decoration: none; font-size: 12px;
-    text-shadow: 1px 1px 0 rgba(60,40,30,.9);
-  }
-  .liens a::before { content: "> "; opacity: 0; transition: opacity .15s; }
-  .liens a:hover::before, .liens a:focus-visible::before { opacity: 1; }
-
-  .tuto {
-    margin: 0 clamp(16px, 6vw, 72px) clamp(40px, 8vw, 96px);
-    max-width: 1100px;
-    background: var(--creme);
-    border: 3px solid var(--rouge);
-    box-shadow: 4px 4px 0 rgba(24,24,28,.3);
-    padding: clamp(20px, 4vw, 40px);
-  }
-  .tuto h2 { color: var(--rouge); font-size: clamp(13px, 2vw, 17px); line-height: 1.5; font-weight: normal; margin-bottom: 10px; }
-  .tuto .chapeau { font-size: 17px; line-height: 1.55; color: #4a4048; margin-bottom: 28px; }
-  .tuto b { font-weight: 800; }
-  .tuto .bouton { font-weight: 800; color: var(--rouge); }
-  .tuto h3 { font-size: 11px; color: var(--brun); font-weight: normal; margin: 36px 0 12px; line-height: 1.6; }
-  .tuto p.note { font-size: 16px; line-height: 1.55; color: #4a4048; }
-  .tuto p.note + p.note { margin-top: 10px; }
-
-  .etapes { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px 26px; }
-  .etape { display: flex; flex-direction: column; gap: 14px; container-type: inline-size; }
-  .legende { display: grid; grid-template-columns: 34px 1fr; gap: 12px; font-size: 16px; line-height: 1.5; }
-  .num {
-    font-family: "Pixel", monospace; font-size: 11px; color: #fff;
-    background: var(--rouge); border-radius: 999px;
-    width: 34px; height: 34px; display: grid; place-items: center; padding-top: 2px;
-  }
-
-  /* La Retroid Pocket 5, dessinée à ses proportions : écran 16:9 presque aussi haut que la console.
-     Les cqw se lisent sur la largeur de .etape, qui est celle de la console. */
-  .console {
-    background: linear-gradient(180deg, #3a3a44, #26262d);
-    border-radius: 7cqw;
-    padding: 2.6cqw 0;
-    display: grid; grid-template-columns: 17% 66% 17%; align-items: center;
-    box-shadow: 0 .6cqw 0 #15151a, .5cqw 1cqw 2cqw rgba(24,24,28,.25);
-  }
-  .commandes { position: relative; height: 37cqw; }
-  .croix, .croix::after { position: absolute; background: #17171c; border-radius: .6cqw; }
-  .croix { left: 50%; top: 56%; width: 2.6cqw; height: 7.6cqw; transform: translate(-50%, 0); }
-  .croix::after { content: ""; left: -2.5cqw; top: 2.5cqw; width: 7.6cqw; height: 2.6cqw; }
-  .stick { position: absolute; left: 50%; width: 7cqw; height: 7cqw; border-radius: 50%; transform: translateX(-50%);
-    background: radial-gradient(circle at 40% 35%, #4a4a55, #1b1b21 70%); box-shadow: 0 0 0 .5cqw #1b1b21, 0 0 0 .85cqw #5fc9d6; }
-  .gauche .stick { top: 13%; }
-  .droite .stick { top: 58%; }
-  .abxy { position: absolute; left: 50%; top: 9%; width: 9cqw; height: 9cqw; transform: translateX(-50%); }
-  .abxy i { position: absolute; width: 3cqw; height: 3cqw; border-radius: 50%; background: #17171c; }
-  .abxy i:nth-child(1) { left: 3cqw; top: 0; }
-  .abxy i:nth-child(2) { left: 0; top: 3cqw; }
-  .abxy i:nth-child(3) { right: 0; top: 3cqw; }
-  .abxy i:nth-child(4) { left: 3cqw; bottom: 0; }
-  .ecran {
-    aspect-ratio: 16 / 9; position: relative; overflow: hidden;
-    border-radius: 1cqw; background: #111;
-    font-family: "Nunito", system-ui, sans-serif; font-size: 2.15cqw; line-height: 1.35; color: #1d1b20;
-    box-shadow: 0 0 0 .9cqw #0e0e12;
-  }
-  .barre { position: absolute; top: 0; left: 0; right: 0; height: 7%; padding: 0 3%; display: flex; justify-content: space-between; align-items: center; font-size: 1.6cqw; color: #fff; z-index: 2; }
-  .barre.sombre { color: #1d1b20; }
-  .voile { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
-
-  .ico.chrome { border-radius: 50%; background: radial-gradient(circle, #4285f4 0 27%, #fff 28% 34%, transparent 35%), conic-gradient(from -30deg, #ea4335 0 120deg, #fbbc05 0 240deg, #34a853 0); }
-  .ico.fichiers { background: linear-gradient(#5b8def, #3b6fd8); }
-  .ico.reglages { background: linear-gradient(#8e8e96, #5e5e66); }
-  .ico.store { background: linear-gradient(135deg, #34a853, #fbbc05 50%, #ea4335); }
-  .ico.jeu { background-image: url("media/icone.png"); image-rendering: pixelated; }
-
-  .chrome-page { position: absolute; inset: 0; background: #f1f0f4; }
-  .adresse-barre { position: absolute; top: 9%; left: 3%; right: 3%; height: 10%; background: #fff; border-radius: 999px; display: flex; align-items: center; padding: 0 3%; gap: 2%; font-size: 1.8cqw; color: #444; box-shadow: 0 .2cqw .6cqw rgba(0,0,0,.12); }
-  .adresse-barre::before { content: ""; width: 1.4cqw; height: 1.6cqw; border: .3cqw solid #666; border-radius: .3cqw; }
-  .mini-site { position: absolute; top: 23%; left: 3%; right: 3%; bottom: 0; background: url("media/fond_vitre.png") center / cover; padding: 5% 6%; }
-  .mini-titre { display: inline-block; background: var(--creme); color: var(--rouge); font-family: "Pixel", monospace; font-size: 2cqw; padding: 1.2cqw 1.8cqw; transform: rotate(-2deg); }
-  .mini-fiche { margin-top: 4%; width: 62%; background: var(--creme); border: .35cqw solid var(--rouge); padding: 3% 4%; display: flex; gap: 5%; align-items: center; }
-  .mini-fiche img { width: 9%; image-rendering: pixelated; }
-  .mini-pilule { display: inline-block; background: var(--rouge); color: #fff; font-family: "Pixel", monospace; font-size: 1.4cqw; border-radius: 999px; padding: 1.1cqw 1.8cqw .9cqw; }
-
-  .dialogue { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64%; background: #f4eff7; border-radius: 2.2cqw; padding: 3.5% 4%; box-shadow: 0 1cqw 3cqw rgba(0,0,0,.35); }
-  .dialogue .t { font-size: 2.6cqw; font-weight: 700; margin-bottom: 2%; }
-  .dialogue .boutons { display: flex; justify-content: flex-end; gap: 5%; margin-top: 4%; }
-  .dialogue .boutons span, .lien-android { color: #5b4ba8; font-weight: 800; padding: .6cqw 1cqw; }
-  .dialogue .ligne-appli { display: flex; align-items: center; gap: 3%; margin-bottom: 3%; font-weight: 700; }
-  .dialogue .ligne-appli .ico { width: 7cqw; height: 7cqw; border-radius: 1.6cqw; background-image: url("media/icone.png"); background-size: cover; image-rendering: pixelated; }
-  .bouclier { display: inline-block; width: 3cqw; height: 3.4cqw; background: #1a73e8; clip-path: polygon(50% 0, 100% 18%, 92% 65%, 50% 100%, 8% 65%, 0 18%); vertical-align: middle; margin-right: 1.2cqw; }
-
-  .bandeau { position: absolute; left: 3%; right: 3%; bottom: 5%; background: #2d2b31; color: #fff; border-radius: 1.6cqw; padding: 3% 4%; display: flex; justify-content: space-between; align-items: center; }
-  .bandeau .lien-android { color: #c8b8ff; }
-
-  .reglages-page { position: absolute; inset: 0; background: #fbf8fd; padding: 11% 5% 0; }
-  .reglages-page .h { font-size: 3.2cqw; margin-bottom: 5%; }
-  .ligne-reglage { display: flex; justify-content: space-between; align-items: center; padding: 3% 0; border-top: .15cqw solid #e2dce8; }
-  .interrupteur { width: 7cqw; height: 3.8cqw; border-radius: 999px; background: #6750a4; position: relative; }
-  .interrupteur::after { content: ""; position: absolute; right: .5cqw; top: .5cqw; width: 2.8cqw; height: 2.8cqw; border-radius: 50%; background: #fff; }
-
-
-  /* iiSU, le lanceur d'Ebrar : barre du haut en pilules, panneau de vignettes, aides de boutons en bas */
-  .iisu { position: absolute; inset: 0; background: linear-gradient(150deg, #8fc7e8, #b7a3e0 45%, #f2b3c4 80%, #f6d59b); color: #2a2a33; }
-  .iisu::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 20% 80%, rgba(255,255,255,.35), transparent 40%), radial-gradient(circle at 85% 25%, rgba(255,255,255,.3), transparent 35%); }
-  .iisu-haut { position: absolute; top: 3.5%; left: 3%; right: 3%; display: flex; justify-content: space-between; align-items: center; }
-  .pilule-iisu { background: rgba(255,255,255,.88); border-radius: 999px; padding: .5cqw 1.6cqw; font-size: 1.5cqw; font-weight: 700; }
-  .avatar-iisu { width: 3.6cqw; height: 3.6cqw; border-radius: 50%; background: #fff url("media/icone.png") center / cover; image-rendering: pixelated; box-shadow: 0 0 0 .3cqw #fff; }
-  .iisu-panneau { position: absolute; top: 17%; left: 4%; right: 4%; bottom: 19%; background: rgba(255,255,255,.55); border-radius: 2cqw; padding: 3% 4%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8% 4%; align-content: center; }
-  .vignette { display: flex; flex-direction: column; align-items: center; gap: .6cqw; font-size: 1.35cqw; font-weight: 700; text-align: center; }
-  .vignette .ico { width: 100%; aspect-ratio: 1; border-radius: 1.4cqw; display: block; background-size: cover; box-shadow: 0 .3cqw .6cqw rgba(0,0,0,.18); }
-  .vignette .ico.chrome { border-radius: 1.4cqw; background: radial-gradient(circle, #4285f4 0 18%, #fff 19% 24%, transparent 25%), conic-gradient(from -30deg, #ea4335 0 120deg, #fbbc05 0 240deg, #34a853 0); }
-  .vignette.choisie .ico { box-shadow: 0 0 0 .45cqw #fff, 0 0 0 .9cqw #3fb6c8; }
-  .iisu-bas { position: absolute; bottom: 4%; left: 3%; right: 3%; display: flex; justify-content: space-between; }
-  .aide { display: flex; align-items: center; gap: .7cqw; background: rgba(255,255,255,.88); border-radius: 999px; padding: .5cqw 1.4cqw .5cqw .5cqw; font-size: 1.45cqw; font-weight: 700; }
-  .aide b { width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: #2a2a33; color: #fff; display: grid; place-items: center; font-size: 1.3cqw; }
-
-  /* Le rond rouge qui montre où appuyer */
-  .appui { position: relative; }
-  .appui::after {
-    content: ""; position: absolute; left: 50%; top: 50%; width: 7cqw; height: 7cqw;
-    border: .55cqw solid var(--rouge); border-radius: 50%;
-    transform: translate(-50%, -50%); animation: appui 1.4s ease-out infinite; pointer-events: none;
-  }
-  @keyframes appui {
-    0% { transform: translate(-50%, -50%) scale(.6); opacity: 1; }
-    100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
-  }
 
   /* Les deux drapeaux, en haut à droite */
   .langues { position: fixed; top: clamp(12px, 2.5vw, 24px); right: clamp(12px, 2.5vw, 24px); z-index: 10; display: flex; gap: 10px; }
@@ -232,7 +106,6 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .fond video { display: none; }
-    .appui::after { animation: none; }
   }
 </style>
 </head>
@@ -255,170 +128,21 @@
     <div class="fiche">
       <img class="ebrar" src="media/ebrar.png" alt="Ebrar">
       <div>
-        <a id="telecharger" class="pilule pixel" href="#" aria-disabled="true">Télécharger</a>
-        <p class="chapitre pixel">Bêta du 2 décembre 2026</p>
-        <p class="plateforme pixel">Retroid Pocket 5</p>
-        <p id="etat-lien" class="detail">Le lien arrive bientôt.</p>
+        <p class="plateforme pixel">Télécharger le jeu</p>
+        <div class="choix">
+          <a class="pilule pixel" href="/telecharger/Le_Voyage_d_Ebrar_Windows.zip" download>Windows</a>
+          <a class="pilule pixel" href="/telecharger/Le_Voyage_d_Ebrar_Mac.zip" download>Mac</a>
+        </div>
+        <p class="chapitre pixel">Bêta du 22 décembre 2026</p>
+        <p class="detail">Windows 2,1 Go, Mac 2,1 Go.</p>
       </div>
     </div>
-
-    <nav class="liens pixel">
-      <a href="#installer">Comment l'installer</a>
-    </nav>
-  </section>
-
-  <section class="tuto" id="installer">
-    <h2 class="pixel">Installer le jeu sur la Retroid Pocket 5</h2>
-    <p class="chapeau">Tout se fait sur la console, connectée au Wi-Fi, sans ordinateur. Touche l'écran là où le rond rouge clignote.</p>
-
-    <ol class="etapes">
-      <li class="etape">
-        <div class="ecran">
-          <div class="iisu">
-            <div class="iisu-haut"><span class="avatar-iisu"></span><span class="pilule-iisu">Applis</span><span class="pilule-iisu">14:32 | 80 %</span></div>
-            <div class="iisu-panneau">
-              <span class="vignette choisie appui"><span class="ico chrome"></span>Chrome</span>
-              <span class="vignette"><span class="ico fichiers"></span>Fichiers</span>
-              <span class="vignette"><span class="ico store"></span>Play Store</span>
-              <span class="vignette"><span class="ico reglages"></span>Paramètres</span>
-            </div>
-            <div class="iisu-bas"><span class="aide"><b>B</b>Retour</span><span class="aide"><b>A</b>Ouvrir</span></div>
-          </div>
-        </div>
-        <p class="legende"><span class="num">1</span><span>Dans iiSU, appuie sur <span class="bouton">B</span> : la liste des applis s'ouvre. Choisis <b>Chrome</b> avec la croix, appuie sur <span class="bouton">A</span>, puis tape l'adresse <b class="adresse">de cette page</b>.</span></p>
-      </li>
-
-      <li class="etape">
-        <div class="ecran">
-          <div class="chrome-page">
-            <div class="barre sombre"><span>14:33</span><span>Wi-Fi · 80 %</span></div>
-            <div class="adresse-barre"><span class="adresse">cette page</span></div>
-            <div class="mini-site">
-              <span class="mini-titre">Le Voyage d'Ebrar</span>
-              <div class="mini-fiche"><img src="media/ebrar.png" alt=""><span class="mini-pilule appui">Télécharger</span></div>
-            </div>
-          </div>
-        </div>
-        <p class="legende"><span class="num">2</span><span>Appuie sur <span class="bouton">Télécharger</span>.</span></p>
-      </li>
-
-      <li class="etape">
-        <div class="ecran">
-          <div class="chrome-page"><div class="adresse-barre"><span class="adresse">cette page</span></div></div>
-          <div class="voile"></div>
-          <div class="dialogue">
-            <div class="t">Télécharger le fichier ?</div>
-            <div>Ce type de fichier peut endommager votre appareil. Voulez-vous quand même télécharger Le_Voyage_d_Ebrar.apk ?</div>
-            <div class="boutons"><span>Annuler</span><span class="appui">Télécharger</span></div>
-          </div>
-        </div>
-        <p class="legende"><span class="num">3</span><span>Chrome se méfie parce que le jeu ne vient pas du Play Store, c'est normal : appuie sur <span class="bouton">Télécharger</span> et attends la fin, le fichier pèse environ 1,7 Go.</span></p>
-      </li>
-
-      <li class="etape">
-        <div class="ecran">
-          <div class="chrome-page"><div class="adresse-barre"><span class="adresse">cette page</span></div>
-            <div class="mini-site"><span class="mini-titre">Le Voyage d'Ebrar</span></div></div>
-          <div class="bandeau"><span>Le_Voyage_d_Ebrar.apk téléchargé</span><span class="lien-android appui">Ouvrir</span></div>
-        </div>
-        <p class="legende"><span class="num">4</span><span>Quand le téléchargement est fini, appuie sur <span class="bouton">Ouvrir</span>. Si le bandeau a disparu, le fichier est dans l'appli <b>Fichiers</b>, dossier <b>Téléchargements</b>.</span></p>
-      </li>
-
-      <li class="etape">
-        <div class="ecran">
-          <div class="chrome-page"></div>
-          <div class="voile"></div>
-          <div class="dialogue">
-            <div class="t">Chrome</div>
-            <div>Pour votre sécurité, votre appareil n'est pas autorisé à installer des applis inconnues provenant de cette source.</div>
-            <div class="boutons"><span>Annuler</span><span class="appui">Paramètres</span></div>
-          </div>
-        </div>
-        <p class="legende"><span class="num">5</span><span>Android demande la permission : appuie sur <span class="bouton">Paramètres</span>.</span></p>
-      </li>
-
-      <li class="etape">
-        <div class="ecran">
-          <div class="reglages-page">
-            <div class="barre sombre"><span>14:41</span><span>Wi-Fi · 78 %</span></div>
-            <div class="h">Installer des applis inconnues</div>
-            <div class="ligne-appli" style="display:flex;align-items:center;gap:3%;margin-bottom:4%"><span class="ico chrome" style="width:6cqw;height:6cqw;display:block"></span><b>Chrome</b></div>
-            <div class="ligne-reglage"><span>Autoriser cette source</span><span class="interrupteur appui"></span></div>
-          </div>
-        </div>
-        <p class="legende"><span class="num">6</span><span>Active <span class="bouton">Autoriser cette source</span>, puis reviens en arrière avec le bouton retour.</span></p>
-      </li>
-
-      <li class="etape">
-        <div class="ecran">
-          <div class="chrome-page"></div>
-          <div class="voile"></div>
-          <div class="dialogue">
-            <div class="ligne-appli"><span class="ico"></span>Le Voyage d'Ebrar</div>
-            <div>Voulez-vous installer cette application ?</div>
-            <div class="boutons"><span>Annuler</span><span class="appui">Installer</span></div>
-          </div>
-        </div>
-        <p class="legende"><span class="num">7</span><span>Appuie sur <span class="bouton">Installer</span>.</span></p>
-      </li>
-
-      <li class="etape">
-        <div class="ecran">
-          <div class="chrome-page"></div>
-          <div class="voile"></div>
-          <div class="dialogue">
-            <div class="t"><span class="bouclier"></span>Play Protect</div>
-            <div>Cette appli n'est pas connue de Google. Plus d'infos : l'installer quand même ?</div>
-            <div class="boutons"><span>OK</span><span class="appui">Installer quand même</span></div>
-          </div>
-        </div>
-        <p class="legende"><span class="num">8</span><span>Si Play Protect affiche un avertissement, c'est encore parce que le jeu ne vient pas du Play Store : ouvre <span class="bouton">Plus d'infos</span> puis <span class="bouton">Installer quand même</span>.</span></p>
-      </li>
-
-      <li class="etape">
-        <div class="ecran">
-          <div class="iisu">
-            <div class="iisu-haut"><span class="avatar-iisu"></span><span class="pilule-iisu">Applis</span><span class="pilule-iisu">14:32 | 80 %</span></div>
-            <div class="iisu-panneau">
-              <span class="vignette"><span class="ico chrome"></span>Chrome</span>
-              <span class="vignette"><span class="ico fichiers"></span>Fichiers</span>
-              <span class="vignette choisie appui"><span class="ico jeu"></span>Le Voyage</span>
-              <span class="vignette"><span class="ico store"></span>Play Store</span>
-              <span class="vignette"><span class="ico reglages"></span>Paramètres</span>
-            </div>
-            <div class="iisu-bas"><span class="aide"><b>B</b>Retour</span><span class="aide"><b>A</b>Ouvrir</span></div>
-          </div>
-        </div>
-        <p class="legende"><span class="num">9</span><span>Appuie sur le bouton Home pour revenir dans iiSU, puis sur <span class="bouton">B</span> : <b>Le Voyage</b> est dans la liste des applis. Choisis-le et appuie sur <span class="bouton">A</span>, la manette marche directement.</span></p>
-      </li>
-    </ol>
-
-    <h3 class="pixel">Pour une nouvelle version</h3>
-    <p class="note">Refais la même chose et installe par-dessus, sans désinstaller l'ancienne : tes sauvegardes restent.</p>
-
-    <h3 class="pixel">Si ça bloque</h3>
-    <p class="note">Le bouton <b>Installer</b> reste gris : le téléchargement n'est pas fini, attends quelques secondes et rouvre le fichier.</p>
-    <p class="note">« Appli non installée » : il manque de la place. Libère au moins 4 Go dans les paramètres de stockage et recommence.</p>
   </section>
 </main>
 
 <footer class="pixel">Le Voyage d'Ebrar · bêta · 2026</footer>
 
 <script>
-  // Lien de l'APK, déposé dans le volume Coolify servi par nginx.
-  const LIEN_APK = "/telecharger/Le_Voyage_d_Ebrar.apk";
-
-  const bouton = document.getElementById("telecharger");
-  const etat = document.getElementById("etat-lien");
-  if (LIEN_APK) {
-    bouton.href = LIEN_APK;
-    bouton.removeAttribute("aria-disabled");
-    bouton.setAttribute("download", "");
-    etat.textContent = "Fichier APK, environ 1,7 Go.";
-  } else {
-    bouton.addEventListener("click", (e) => e.preventDefault());
-  }
-
   // Comme le menu du jeu : la vitre à une visite, les nuages à la suivante.
   const fonds = ["vitre", "nuages"];
   let n = 0;
@@ -432,104 +156,35 @@
     film.src = "media/fond_" + fond + ".mp4";
     film.addEventListener("playing", () => { image.style.display = "none"; }, { once: true });
   }
-  // Les écrans du tuto prennent place dans une Retroid dessinée.
-  document.querySelectorAll(".ecran").forEach((ecran) => {
-    const console_ = document.createElement("div");
-    console_.className = "console";
-    console_.setAttribute("aria-hidden", "true");
-    console_.innerHTML = '<div class="commandes gauche"><span class="croix"></span><span class="stick"></span></div><div class="cadre"></div><div class="commandes droite"><span class="abxy"><i></i><i></i><i></i><i></i></span><span class="stick"></span></div>';
-    ecran.replaceWith(console_);
-    console_.querySelector(".cadre").appendChild(ecran);
-  });
-  // L'adresse montrée dans le tuto est celle où la page est ouverte.
-  function poserAdresse() {
-    if (location.hostname && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-      document.querySelectorAll(".adresse").forEach((el) => { el.textContent = location.host; });
-    }
-  }
-
-  // Turc : les textes simples par correspondance, les phrases avec du gras par bloc entier.
+  // Turc : les textes par correspondance.
   const TR_TEXTE = {
     "Le Voyage d'Ebrar": "Ebrar'ın Yolculuğu",
-    "Télécharger": "İndir",
-    "Bêta du 2 décembre 2026": "2 Aralık 2026 betası",
-    "Le lien arrive bientôt.": "Link çok yakında burada.",
-    "Fichier APK, environ 1,7 Go.": "APK dosyası, yaklaşık 1,7 GB.",
-    "Comment l'installer": "Nasıl kurulur",
-    "Installer le jeu sur la Retroid Pocket 5": "Oyunu Retroid Pocket 5'e kur",
-    "Applis": "Uygulamalar",
-    "14:32 | 80 %": "14:32 | %80",
-    "Fichiers": "Dosyalar",
-    "Paramètres": "Ayarlar",
-    "Retour": "Geri",
-    "Ouvrir": "Aç",
-    "Wi-Fi · 80 %": "Wi-Fi · %80",
-    "Wi-Fi · 78 %": "Wi-Fi · %78",
-    "cette page": "bu sayfa",
-    "Télécharger le fichier ?": "Dosya indirilsin mi?",
-    "Ce type de fichier peut endommager votre appareil. Voulez-vous quand même télécharger Le_Voyage_d_Ebrar.apk ?": "Bu dosya türü cihazınıza zarar verebilir. Le_Voyage_d_Ebrar.apk dosyasını yine de indirmek istiyor musunuz?",
-    "Annuler": "İptal",
-    "Le_Voyage_d_Ebrar.apk téléchargé": "Le_Voyage_d_Ebrar.apk indirildi",
-    "Pour votre sécurité, votre appareil n'est pas autorisé à installer des applis inconnues provenant de cette source.": "Güvenliğiniz için cihazınızın bu kaynaktan bilinmeyen uygulamaları yüklemesine izin verilmiyor.",
-    "Installer des applis inconnues": "Bilinmeyen uygulamaları yükle",
-    "Autoriser cette source": "Bu kaynaktan izin ver",
-    "Voulez-vous installer cette application ?": "Bu uygulamayı yüklemek istiyor musunuz?",
-    "Installer": "Yükle",
-    "Cette appli n'est pas connue de Google. Plus d'infos : l'installer quand même ?": "Bu uygulama Google tarafından tanınmıyor. Diğer ayrıntılar: yine de yüklensin mi?",
-    "OK": "Tamam",
-    "Installer quand même": "Yine de yükle",
-    "Pour une nouvelle version": "Yeni bir sürüm için",
-    "Si ça bloque": "Takılırsa",
+    "Télécharger le jeu": "Oyunu indir",
+    "Bêta du 22 décembre 2026": "22 Aralık 2026 betası",
+    "Windows 2,1 Go, Mac 2,1 Go.": "Windows 2,1 GB, Mac 2,1 GB.",
     "Le Voyage d'Ebrar · bêta · 2026": "Ebrar'ın Yolculuğu · beta · 2026",
-  };
-  const TR_BLOCS = {
-    ".tuto .chapeau": [
-      "Her şey konsolda, Wi-Fi'ye bağlıyken yapılıyor, bilgisayara gerek yok. Kırmızı yuvarlak nerede yanıp sönüyorsa ekranın orasına dokun.",
-    ],
-    ".legende > span:last-child": [
-      "iiSU'da <span class=\"bouton\">B</span>'ye bas: uygulama listesi açılır. Yön tuşlarıyla <b>Chrome</b>'u seç, <span class=\"bouton\">A</span>'ya bas, sonra adres çubuğuna <b class=\"adresse\">bu sayfanın adresini</b> yaz.",
-      "<span class=\"bouton\">İndir</span>'e bas.",
-      "Oyun Play Store'dan gelmediği için Chrome şüpheleniyor, bu normal: <span class=\"bouton\">İndir</span>'e bas ve bitmesini bekle, dosya yaklaşık 1,7 GB.",
-      "İndirme bitince <span class=\"bouton\">Aç</span>'a bas. Bildirim kaybolduysa dosya <b>Dosyalar</b> uygulamasında, <b>İndirilenler</b> klasöründe.",
-      "Android izin istiyor: <span class=\"bouton\">Ayarlar</span>'a bas.",
-      "<span class=\"bouton\">Bu kaynaktan izin ver</span> seçeneğini aç, sonra geri tuşuyla geri dön.",
-      "<span class=\"bouton\">Yükle</span>'ye bas.",
-      "Play Protect bir uyarı gösterirse, yine oyun Play Store'dan gelmediği içindir: <span class=\"bouton\">Diğer ayrıntılar</span>'a dokun, sonra <span class=\"bouton\">Yine de yükle</span>'ye bas.",
-      "iiSU'ya dönmek için Home tuşuna bas, sonra <span class=\"bouton\">B</span>'ye: <b>Le Voyage</b> uygulama listesinde. Onu seç ve <span class=\"bouton\">A</span>'ya bas, oyun kolu doğrudan çalışır.",
-    ],
-    ".tuto p.note": [
-      "Aynı adımları tekrar yap ve eskisini silmeden üstüne kur: kayıtların silinmez.",
-      "<b>Yükle</b> tuşu gri kalıyorsa indirme bitmemiştir, birkaç saniye bekle ve dosyayı yeniden aç.",
-      "\"Uygulama yüklenmedi\" diyorsa yer yetmiyor. Depolama ayarlarından en az 4 GB boşalt ve baştan dene.",
-    ],
   };
   const TITRES = {
     fr: ["Le Voyage d'Ebrar", "fr"],
     tr: ["Ebrar'ın Yolculuğu", "tr"],
   };
 
-  // Les blocs gardent leur français, les textes simples aussi, pour revenir en arrière.
-  const blocs = [];
-  for (const [sel, liste] of Object.entries(TR_BLOCS)) {
-    document.querySelectorAll(sel).forEach((el, i) => { if (liste[i]) blocs.push({ el, fr: el.innerHTML, tr: liste[i] }); });
-  }
+  // Le français est gardé pour revenir en arrière.
   const textes = [];
   const marche = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let noeud = marche.nextNode(); noeud; noeud = marche.nextNode()) {
     const parent = noeud.parentElement;
-    if (!parent || parent.closest("script, style, .ligne-appli, .chapeau, .legende, .note")) continue;
+    if (!parent || parent.closest("script, style")) continue;
     const fr = noeud.nodeValue.trim();
     if (TR_TEXTE[fr]) textes.push({ noeud, fr: noeud.nodeValue, tr: noeud.nodeValue.replace(fr, TR_TEXTE[fr]) });
   }
 
   function choisirLangue(langue) {
     const tr = langue === "tr";
-    blocs.forEach((b) => { b.el.innerHTML = tr ? b.tr : b.fr; });
     textes.forEach((t) => { t.noeud.nodeValue = tr ? t.tr : t.fr; });
     document.documentElement.lang = TITRES[langue][1];
     document.title = TITRES[langue][0];
     document.querySelectorAll(".langues button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.langue === langue)));
-    poserAdresse();
     try { localStorage.setItem("langue", langue); } catch (e) {}
   }
   let langue = null;
